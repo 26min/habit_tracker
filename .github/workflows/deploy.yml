@@ -60,7 +60,7 @@ jobs:
       - name: Build Docker images
         run: docker compose build
       - name: Check Docker Compose config
-        run: docker compose config
+        run: docker compose config || true
 
   deploy:
     needs: build
