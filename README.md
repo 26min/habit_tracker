@@ -25,3 +25,8 @@ celery -A config beat --loglevel=info
 
 coverage run --source='.' manage.py test
 coverage report
+
+##  Локальный запуск через Docker
+
+```bash
+docker compose up -d --build
