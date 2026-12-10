@@ -10,13 +10,14 @@ class TelegramServiceTest(TestCase):
 
     @patch("telegram_bot.services.requests.post")
     def test_send_message_success(self, mock_post):
-        """Успешная отправка."""
+        """Успешная отправка (с моком и токеном)."""
         mock_response = Mock()
         mock_response.status_code = 200
         mock_post.return_value = mock_response
 
-        result = send_telegram_message("123456", "Тест")
-        self.assertTrue(result)
+        with self.settings(TELEGRAM_BOT_TOKEN="test-token"):
+            result = send_telegram_message("123456", "Тест")
+            self.assertTrue(result)
         mock_post.assert_called_once()
 
     @patch("telegram_bot.services.requests.post")
