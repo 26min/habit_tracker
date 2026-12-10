@@ -9,6 +9,10 @@
 - python-telegram-bot
 - drf-spectacular (Swagger)
 
+## CI/CD
+
+Настроен GitHub Actions: тесты, линт, сборка Docker-образов, деплой на сервер.
+
 ## Запуск
 
 ```bash
